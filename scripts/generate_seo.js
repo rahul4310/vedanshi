@@ -25,12 +25,14 @@ function generateSEO() {
   }
 
   // 1. Generate sitemap.xml
-  // Important: Google Search Console rejects sitemaps that contain URL fragments (like /#/project/id).
-  // Since this is a Single Page Application using HashRouter on GitHub Pages, the canonical URL is simply the root.
-  // Google's bot will render the JavaScript on the root page to discover the rest of the content.
+  // Now that we use SSG, each project has its own clean, pre-rendered HTML page URL without fragments (#).
   const urls = [
     BASE_URL
   ];
+
+  projects.forEach(project => {
+    urls.push(`${BASE_URL}project/${project.id}/`);
+  });
 
   const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

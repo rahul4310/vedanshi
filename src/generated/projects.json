@@ -1,55 +1,284 @@
 [
   {
-    "id": "1_greeting",
-    "filename": "1_greeting.py",
-    "relativePath": "1_greeting.py",
-    "title": "Greeting Generator",
-    "description": "A simple program that asks for your name and says hello!",
-    "concepts": [],
+    "id": "advanced_bmi_calculator",
+    "filename": "advanced_bmi_calculator.py",
+    "relativePath": "advanced_bmi_calculator.py",
+    "title": "Advanced BMI Calculator",
+    "description": "Calculates your Body Mass Index (BMI) and tells you your weight category (Underweight, Normal, Overweight, Obese, etc.).",
+    "concepts": [
+      "conditionals"
+    ],
     "order": 1,
-    "source": "\"\"\"Greeting Generator\nOrder: 1\nDemo: true\n\nA simple program that asks for your name and says hello!\n\"\"\"\n\nname = input(\"What is your name? \")\ncolor = input(\"What is your favorite color? \")\n\nprint(\"\\n---\")\nprint(f\"Hello, {name}!\")\nprint(f\"{color} is a beautiful color!\")\nprint(\"---\")\n",
+    "source": "\"\"\"Advanced BMI Calculator\nOrder: 1\n\nCalculates your Body Mass Index (BMI) and tells you your weight category (Underweight, Normal, Overweight, Obese, etc.).\n\"\"\"\nweight = float(input(\"enter your weight in kg: \"))\nhight = float(input(\"enter your hight in m: \"))\n\nbmi = (weight / hight**2)\n\nif bmi < 18.5:\n    print (\"you are underweighted\")\nelif 18.5 < bmi <25:\n    print (\"you have a normal weight\")\nelif 25 < bmi < 30:\n    print (\"you are overweighted\")\nelif 30 < bmi <35:\n    print (\"you are obese\")\nelse:\n    print (\"you are clinically obese\")\n",
     "compatibility": "runs-unchanged",
     "unsupportedImports": [],
     "compatibilityReason": "No unsupported imports detected.",
     "syntaxError": null,
-    "isDemo": true
+    "isDemo": false
   },
   {
-    "id": "2_number_guess",
-    "filename": "2_number_guess.py",
-    "relativePath": "2_number_guess.py",
-    "title": "Number Guessing Game",
-    "description": "Try to guess the secret number in 3 tries!",
+    "id": "ceaser_cipher",
+    "filename": "ceaser_cipher.py",
+    "relativePath": "ceaser_cipher.py",
+    "title": "Caesar Cipher",
+    "description": "Encrypt and decrypt messages using the ancient Caesar Cipher technique!",
     "concepts": [
       "conditionals",
-      "exceptions",
+      "functions",
+      "lists",
       "loops"
     ],
     "order": 2,
-    "source": "\"\"\"Number Guessing Game\nOrder: 2\nDemo: true\n\nTry to guess the secret number in 3 tries!\n\"\"\"\n\nsecret = 7\nprint(\"I'm thinking of a number between 1 and 10.\")\nprint(\"You have 3 tries to guess it!\\n\")\n\nfor attempt in range(1, 4):\n    try:\n        guess = int(input(f\"Attempt {attempt} - Your guess: \"))\n        if guess == secret:\n            print(\"🎉 You guessed it! You win!\")\n            break\n        elif guess < secret:\n            print(\"Too low!\")\n        else:\n            print(\"Too high!\")\n    except ValueError:\n        print(\"Please enter a valid number.\")\n\nelse:\n    print(f\"\\nGame Over! The secret number was {secret}.\")\n",
+    "source": "\"\"\"Caesar Cipher\nOrder: 2\n\nEncrypt and decrypt messages using the ancient Caesar Cipher technique!\n\"\"\"\nlogo = \"\"\"           \n ,adPPYba, ,adPPYYba,  ,adPPYba, ,adPPYba, ,adPPYYba, 8b,dPPYba,  \na8\"     \"\" \"\"     `Y8 a8P_____88 I8[    \"\" \"\"     `Y8 88P'   \"Y8  \n8b         ,adPPPPP88 8PP\"\"\"\"\"\"\"  `\"Y8ba,  ,adPPPPP88 88          \n\"8a,   ,aa 88,    ,88 \"8b,   ,aa aa    ]8I 88,    ,88 88          \n `\"Ybbd8\"' `\"8bbdP\"Y8  `\"Ybbd8\"' `\"YbbdP\"' `\"8bbdP\"Y8 88   \n            88             88                                 \n           \"\"             88                                 \n                          88                                 \n ,adPPYba, 88 8b,dPPYba,  88,dPPYba,   ,adPPYba, 8b,dPPYba,  \na8\"     \"\" 88 88P'    \"8a 88P'    \"8a a8P_____88 88P'   \"Y8  \n8b         88 88       d8 88       88 8PP\"\"\"\"\"\"\" 88          \n\"8a,   ,aa 88 88b,   ,a8\" 88       88 \"8b,   ,aa 88          \n `\"Ybbd8\"' 88 88`YbbdP\"'  88       88  `\"Ybbd8\"' 88          \n              88                                             \n              88           \n\"\"\"\n\n\nalphabet = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x','y', 'z']\n\n\nprint(logo)\n        \n\ndef ceaser(u_text, shift_n, direction):\n\tshift_text = \"\"\n\tfor char in u_text:\n\t\tif char not in alphabet:\n\t\t\tshift_text += char\n\t\t\tcontinue\n\t\tidx = alphabet.index(char)\n\t\tif direction == 'encode':\n\t\t\tshift_text += alphabet[(idx + shift)%26]\n\t\t\t\n\t\telif direction == 'decode':\n\t\t\tshift_text += alphabet[(idx - shift)%26]\n\t\t\t\n\tif direction == 'encode':\n\t\tprint(\"here is your encoded result:\")\n\telif direction == 'decode':\n\t\tprint(\"here is your decoded result:\")\n\tprint(shift_text)\n\t\nuser_choice = \"yes\"\n\nwhile user_choice == \"yes\" :\n\tdirection_u = input(\"Type 'encode' to encrypt, type 'decode' to decrypt: \\n\")\n\ttext = input(\"Type  your message:\\n\").lower()\n\tshift = int(input(\"Type the shift number:\\n\"))\n\tlist_text = list(text)\n\tceaser(u_text = text, shift_n = shift, direction = direction_u)\n\tuser_choice = input(\"do you want to run the code again ? /n\")\n\t\n\t\n",
     "compatibility": "runs-unchanged",
     "unsupportedImports": [],
     "compatibilityReason": "No unsupported imports detected.",
     "syntaxError": null,
-    "isDemo": true
+    "isDemo": false
   },
   {
-    "id": "3_turtle_test",
-    "filename": "3_turtle_test.py",
-    "relativePath": "3_turtle_test.py",
-    "title": "Turtle Drawing (Broken)",
-    "description": "This program tries to use the turtle graphics library, which doesn't work in the browser!",
+    "id": "even_odd",
+    "filename": "even_odd.py",
+    "relativePath": "even_odd.py",
+    "title": "Even or Odd Checker",
+    "description": "A simple program that determines if a given number is even or odd.",
     "concepts": [
-      "loops"
+      "conditionals"
     ],
     "order": 3,
-    "source": "\"\"\"Turtle Drawing (Broken)\nOrder: 3\nDemo: true\n\nThis program tries to use the turtle graphics library, which doesn't work in the browser!\n\"\"\"\n\nimport turtle\n\nt = turtle.Turtle()\nfor _ in range(4):\n    t.forward(100)\n    t.right(90)\n    \nturtle.done()\n",
-    "compatibility": "cannot-run",
-    "unsupportedImports": [
-      "turtle"
-    ],
-    "compatibilityReason": "Turtle graphics require a desktop environment.",
+    "source": "\"\"\"Even or Odd Checker\nOrder: 3\n\nA simple program that determines if a given number is even or odd.\n\"\"\"\nnumber = int(input(\"Enter a numbber: \"))\n\nif number % 2 == 0 :\n    print (\"this is an even number\")\nelse :\n    print (\"this is an odd number\")\n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
     "syntaxError": null,
-    "isDemo": true
+    "isDemo": false
+  },
+  {
+    "id": "finding_leap_year",
+    "filename": "finding_leap_year.py",
+    "relativePath": "finding_leap_year.py",
+    "title": "Leap Year Finder",
+    "description": "Enter a year and this program will calculate if it's a leap year based on the Gregorian calendar rules.",
+    "concepts": [
+      "conditionals"
+    ],
+    "order": 4,
+    "source": "\"\"\"Leap Year Finder\nOrder: 4\n\nEnter a year and this program will calculate if it's a leap year based on the Gregorian calendar rules.\n\"\"\"\nyear = int(input(\"which year do you want to check? \"))\n\nif year % 4 == 0:\n    if year % 100 == 0:\n        if year % 400 == 0:\n            print (\"leap year\")\n        else :\n            print (\"not a leap year\")\n    else:\n         print (\"leap year\")\nelse:\n    print(\"not a leap year\")\n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
+  },
+  {
+    "id": "fizz_buzz_game",
+    "filename": "fizz_buzz_game.py",
+    "relativePath": "fizz_buzz_game.py",
+    "title": "Fizz Buzz Game",
+    "description": "The classic programming interview question! It prints numbers from 1 to 100, substituting multiples of 3 with 'Fizz' and multiples of 5 with 'Buzz'.",
+    "concepts": [
+      "conditionals",
+      "loops"
+    ],
+    "order": 5,
+    "source": "\"\"\"Fizz Buzz Game\nOrder: 5\n\nThe classic programming interview question! It prints numbers from 1 to 100, substituting multiples of 3 with 'Fizz' and multiples of 5 with 'Buzz'.\n\"\"\"\nfor number in range(1,101):\n    if number % 15 == 0:\n        print (\"Fizz Buzz\")\n    elif number % 5 == 0:\n        print (\"Buzz\")\n    elif number % 3 ==0:\n        print (\"Fizz\")\n    else:\n        print (number)\n\n        \n\n        \n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
+  },
+  {
+    "id": "love_calculator",
+    "filename": "love_calculator.py",
+    "relativePath": "love_calculator.py",
+    "title": "Love Calculator",
+    "description": "Find out your compatibility score with your crush! This fun program calculates a score based on the letters in your names.",
+    "concepts": [
+      "conditionals"
+    ],
+    "order": 6,
+    "source": "\"\"\"Love Calculator\nOrder: 6\n\nFind out your compatibility score with your crush! This fun program calculates a score based on the letters in your names.\n\"\"\"\nprint(\"welcome to the love calculator\")\nname_one = input(\"Enter your name: \")\nname_two = input (\"Enter your name: \")\n\nlower_one = name_one.lower()\nlower_two = name_two.lower()\n\n\n    \nt_one = lower_one.count(\"t\")\nt_two = lower_two.count(\"t\")\n\nr_one = lower_one.count(\"r\")\nr_two = lower_two.count(\"r\")\n\nu_one = lower_one.count(\"u\")\nu_two = lower_two.count(\"u\")\n\ne_one = lower_one.count(\"e\")\ne_two = lower_two.count(\"e\")\n\n\n\nl_one = lower_one.count(\"l\")\nl_two = lower_two.count(\"l\")\n\no_one = lower_one.count(\"o\")\no_two = lower_two.count(\"o\")\n\nv_one = lower_one.count(\"v\")\nv_two = lower_two.count(\"v\")\n\nE_one = lower_one.count(\"e\")\nE_two = lower_two.count(\"e\")\n\n\n\ntrue = (t_one + t_two + r_one + r_two + u_one + u_two + e_one + e_two)\nlove = (l_one + l_two + o_one + o_two + v_one + v_two + E_one + E_two)\n\ntrue_ten = (true * 10)\n\n\ntrue_love = (true_ten + love)\n\n\n\nif true_love > 90 or true_love < 10:\n    print (f\"your score is {true_love}%, you go together like coke and mentos\")\nelif 40 <true_love <50:\n    print(f\"your score is {true_love}%, you are alright together \")\nelse:\n    print(f\"your score is {true_love}%\")\n\n\n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
+  },
+  {
+    "id": "pizza_order",
+    "filename": "pizza_order.py",
+    "relativePath": "pizza_order.py",
+    "title": "Pizza Order System",
+    "description": "An automated pizza ordering system that calculates your final bill based on size, extra cheese, and corn.",
+    "concepts": [
+      "conditionals"
+    ],
+    "order": 7,
+    "source": "\"\"\"Pizza Order System\nOrder: 7\n\nAn automated pizza ordering system that calculates your final bill based on size, extra cheese, and corn.\n\"\"\"\nprint(\"Welcome to the pizza dieliveries!\")\nbill = 0\nsize = input(\"what size pizza do you like? s, m or l: \")\nadd_corn = input(\"do you like corn? y or n :  \")\nextra_cheese = input(\"do you like extra cheese? y or n :  \")\n\nif size == \"s\":\n    print (\"small pizza = $15\")\n    bill = 15\n    if add_corn == \"y\":\n        print(\"corn for a small pizza = + $2\")\n        bill += 2\nelif size ==\"m\":\n    print (\"medium pizza = $20\")\n    bill = 20\n    if add_corn == \"y\":\n        print (\"corn for a medium pizza = $3\")\n        bill += 3\nelse:\n    print (\"large pizza = $25\")\n    bill = 25\n    if add_corn == \"y\":\n        print (\"corn for a large pizza = $3\")\n        bill += 3\n\n\nif extra_cheese == \"y\":\n    print(\"extra cheese = $1\")\n    bill += 1\n\n\nprint (f\"your final bill = ${bill}\")\n\n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
+  },
+  {
+    "id": "prime_number_cheacker",
+    "filename": "prime_number_cheacker.py",
+    "relativePath": "prime_number_cheacker.py",
+    "title": "Prime Number Checker",
+    "description": "A mathematical utility that efficiently checks whether any given number is a prime number.",
+    "concepts": [
+      "conditionals",
+      "functions",
+      "loops"
+    ],
+    "order": 8,
+    "source": "\"\"\"Prime Number Checker\nOrder: 8\n\nA mathematical utility that efficiently checks whether any given number is a prime number.\n\"\"\"\nimport math\n\ndef prime_checker(number):\n    prime_flag = True\n    root_n = int(math.sqrt(number))\n    for i in range(2, root_n + 1):\n        if number % i == 0:\n            # this implies i is a factor of number and thus it is not a prime number\n            prime_flag = False\n            break # no need to check further as we got a factor\n\n    if prime_flag:\n        print(\"prime number\")\n    else:\n        print(\"not a prime number\")\n\nwhile True:\n    n = int(input(\"check this number\"))\n    prime_checker(number = n)\n            \n        \n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
+  },
+  {
+    "id": "pypassword_generator_hard",
+    "filename": "pypassword_generator_hard.py",
+    "relativePath": "pypassword_generator_hard.py",
+    "title": "PyPassword Generator",
+    "description": "Generate a strong, hard-to-crack random password by specifying how many letters, numbers, and symbols you want.",
+    "concepts": [
+      "lists",
+      "loops"
+    ],
+    "order": 9,
+    "source": "\"\"\"PyPassword Generator\nOrder: 9\n\nGenerate a strong, hard-to-crack random password by specifying how many letters, numbers, and symbols you want.\n\"\"\"\n#password generator(hard version)\n\n\nimport random\n\nletters = [\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"q\",\"r\",\"s\",\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\",\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\" \"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\"]\nnumbers = [\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\"]\nsymbols = [\"!\",\"@\",\"#\",\"$\",\"%\",\"^\",\"&\",\"*\",\"(\",\")\",\"+\"]\n\nprint (\"Welcome to the pypassword generator! \")\n\nnr_letters = int(input(\"How manny letters would you like in your password?\\n\"))\nnr_numbers = int(input(\"How manny numbers would you like?\\n\"))\nnr_symbols = int(input(\"How manny symbols would you like?\\n\"))\n\npassword_list = []\n\nfor char in range(1,nr_letters + 1):\n    password_list += random.choice(letters)\nfor char in range(1,nr_symbols + 1):\n    password_list += random.choice(symbols)\nfor char in range(1,nr_numbers + 1):\n    password_list += random.choice(numbers)\n\n\nrandom.shuffle(password_list)\n\n\npassword = \"\"\nfor char in password_list:\n    password += char\n\nprint(\"\")\nprint(f\"Your password is: {password}\")\n    \n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
+  },
+  {
+    "id": "rock_paper_sissor_game",
+    "filename": "rock_paper_sissor_game.py",
+    "relativePath": "rock_paper_sissor_game.py",
+    "title": "Rock, Paper, Scissors",
+    "description": "Play the classic game of Rock, Paper, Scissors against the computer. Complete with ASCII art graphics!",
+    "concepts": [
+      "conditionals"
+    ],
+    "order": 10,
+    "source": "\"\"\"Rock, Paper, Scissors\nOrder: 10\n\nPlay the classic game of Rock, Paper, Scissors against the computer. Complete with ASCII art graphics!\n\"\"\"\nimport random\nuser = int(input(\"What do you choose? type 0 for rock, 1 for paper or 2 for sissor\"))\ncomputer = random.randint(0,2)\n\nif user == 0:\n    print('''\n    _______\n---'   ____)\n      (_____)\n      (_____)\n      (____)\n---.__(___)\n\n''')\n\n    print (\"Computer choose:\")\n    if computer == 0:\n        print('''\n    _______\n---'   ____)\n      (_____)\n      (_____)\n      (____)\n---.__(___)\n\n''')\n        print(\"rock\")\n        print(\"it's a draw\")\n    elif computer == 1:\n        print('''\n   _________\n---'    ____)____\n           ______)\n          _______)\n         _______)\n---.__________)\n\n''')\n        print(\"paper\")\n        print(\"you lost!\")\n    else:\n        print('''\n    _______\n---'   ____)____\n          ______)\n       __________)\n      (____)\n---.__(___)\n\n''')\n        print(\"sissor\")\n        print(\"you won!\")\n\n#________________________________________________________________________________\n\n\nelif user == 1:\n    print('''\n    ________\n---'    ____)____\n           ______)\n          _______)\n         _______)\n---.__________)\n    \n\n''')\n\n    print (\"Computer choose:\")\n    if computer == 0:\n        print('''\n    _______\n---'   ____)\n      (_____)\n      (_____)\n      (____)\n---.__(___)\n\n''')\n        print(\"rock\")\n        print(\"you won!\")\n    elif computer == 1:\n        print('''\n   _________\n---'    ____)____\n           ______)\n          _______)\n         _______)\n---.__________)\n\n''')\n        print(\"paper\")\n        print(\"it's a draw\")\n    else:\n        print('''\n    _______\n---'   ____)____\n          ______)\n       __________)\n      (____)\n---.__(___)\n\n''')\n        print(\"sissor\")\n        print(\"you lost!\")\n\n#________________________________________________________________________\n\nif user == 2:\n    print('''\n\n    _______\n---'   ____)____\n          ______)\n       __________)\n      (____)\n---.__(___)\n\n''')\n\n\n    print (\"Computer choose:\")\n    if computer == 0:\n        print('''\n    _______\n---'   ____)\n      (_____)\n      (_____)\n      (____)\n---.__(___)\n\n''')\n        print(\"rock\")\n        print(\"you lost!\")\n    elif computer == 1:\n        print('''\n   _________\n---'    ____)____\n           ______)\n          _______)\n         _______)\n---.__________)\n\n''')\n        print(\"paper\")\n        print(\"you won!\")\n    else:\n        print('''\n    _______\n---'   ____)____\n          ______)\n       __________)\n      (____)\n---.__(___)\n\n''')\n        print(\"sissor\")\n        print(\"its a draw\")\n#_____________________________________________________________________________\n\n\n\n    \n    \n\n\n\n\n\n\n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
+  },
+  {
+    "id": "rollercoaster_ride_ticket",
+    "filename": "rollercoaster_ride_ticket.py",
+    "relativePath": "rollercoaster_ride_ticket.py",
+    "title": "Rollercoaster Ticket System",
+    "description": "A theme park ticket calculator that takes your height and age to determine if you can ride and how much your ticket costs.",
+    "concepts": [
+      "conditionals"
+    ],
+    "order": 11,
+    "source": "\"\"\"Rollercoaster Ticket System\nOrder: 11\n\nA theme park ticket calculator that takes your height and age to determine if you can ride and how much your ticket costs.\n\"\"\"\nprint (\"welcome to the rollercoaster ride\")\nhight = int(input(\"enter youe hight in cm: \"))\nbill = 0\n\nif hight >= 120:\n    print(\"you can ride rollercoaster\")\n    age = int(input(\"enter your age: \"))\n    if age < 12:\n        print(\"child ticket are $5\")\n        bill = 5\n    elif age <= 18:\n        print(\"youth ticket are $7\")\n        bill = 7\n    elif age > 45 and age < 50:\n        print(\"everything is going to be ok . have a free ride!\")\n    else:\n        print (\"adult ticket are $12\")\n        bill = 12\n\n\n    photos = input(\"would you like to take photos: \")\n    if photos == (\"yes\"):\n        print(\"pay $7 more\")\n        bill += 7\n        print(f\"so, your total bill would be ${bill}\")\n    elif photos == (\"no\"):\n        print (\"  \")\n    else:\n        print(\"error , you should answer only in yes or no\")\nelse:\n    print(\"sorry you have to grow more taller before you can ride\")\n\n    \n    \n        \n        \n            \n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
+  },
+  {
+    "id": "secret_auction_programe",
+    "filename": "secret_auction_programe.py",
+    "relativePath": "secret_auction_programe.py",
+    "title": "Secret Auction Program",
+    "description": "Run a blind auction! Each person enters their bid secretly, and the program announces the highest bidder at the end.",
+    "concepts": [
+      "conditionals",
+      "dictionaries",
+      "functions",
+      "loops"
+    ],
+    "order": 12,
+    "source": "\"\"\"Secret Auction Program\nOrder: 12\n\nRun a blind auction! Each person enters their bid secretly, and the program announces the highest bidder at the end.\n\"\"\"\nimport os\n\ndef clear():\n    # 'nt' is for Windows, 'posix' is for macOS and Linux\n    os.system('cls' if os.name == 'nt' else 'clear')\n\n\n\n\nprint('''\n                         ___________\n                         \\         /\n                          )_______(\n                          |\"\"\"\"\"\"\"|_.-._,.---------.,_.-._\n                          |       | | |               | | ''-.\n                          |       |_| |_             _| |_..-'\n                          |_______| '-' `'---------'` '-'\n                          )\"\"\"\"\"\"\"(\n                         /_________\\\n                         `'-------'`\n                       .-------------.\n                   jgs/_______________\\\n''')\n\n\nprint(\"Welcome to the Secret Auction Programe\")\n\nname = input(\"What is your name? \\n\")\nbid = int(input(\"What's your bid? $\"))\ndictionary = {name : bid}\nchoice = input(\"Are there any other bidders? \\n\")\n\n\nwhile choice == \"yes\":\n    clear()\n    name = input(\"What is your name? \\n\")\n    bid = int(input(\"What's your bid? \\n\"))\n    dictionary[name] = bid\n    choice = input(\"Are there any other bidders? \\n\")\n\nprint(dictionary)    \n\nmax_value = 0\nmax_key = \"\"\nfor key in dictionary:\n    if dictionary[key] > max_value:\n        max_value = dictionary[key]\n        max_key = key\nprint(f\"Winner is {max_key} whose bid ammount is {max_value}\")\n\n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
+  },
+  {
+    "id": "treasureIsland",
+    "filename": "treasureIsland.py",
+    "relativePath": "treasureIsland.py",
+    "title": "Treasure Island Text Adventure",
+    "description": "A massive text-based adventure game full of choices, ASCII art, and deadly traps. Can you find the treasure?",
+    "concepts": [
+      "conditionals"
+    ],
+    "order": 13,
+    "source": "\"\"\"Treasure Island Text Adventure\nOrder: 13\n\nA massive text-based adventure game full of choices, ASCII art, and deadly traps. Can you find the treasure?\n\"\"\"\nprint('''\n*******************************************************************************\n          |                   |                  |                     |\n _________|________________.=\"\"_;=.______________|_____________________|_______\n|                   |  ,-\"_,=\"\"     `\"=.|                  |\n|___________________|__\"=._o`\"-._        `\"=.______________|___________________\n          |                `\"=._o`\"=._      _`\"=._                     |\n _________|_____________________:=._o \"=._.\"_.-=\"'\"=.__________________|_______\n|                   |    __.--\" , ; `\"=._o.\" ,-\"\"\"-._ \".   |\n|___________________|_._\"  ,. .` ` `` ,  `\"-._\"-._   \". '__|___________________\n          |           |o`\"=._` , \"` `; .\". ,  \"-._\"-._; ;              |\n _________|___________| ;`-.o`\"=._; .\" ` '`.\"\\` . \"-._ /_______________|_______\n|                   | |o;    `\"-.o`\"=._``  '` \" ,__.--o;   |\n|___________________|_| ;     (#) `-.o `\"=.`_.--\"_o.-; ;___|___________________\n____/______/______/___|o;._    \"      `\".o|o_.--\"    ;o;____/______/______/____\n/______/______/______/_\"=._o--._        ; | ;        ; ;/______/______/______/_\n____/______/______/______/__\"=._o--._   ;o|o;     _._;o;____/______/______/____\n/______/______/______/______/____\"=._o._; | ;_.--\"o.--\"_/______/______/______/_\n____/______/______/______/______/_____\"=.o|o_.--\"\"___/______/______/______/____\n/______/______/______/______/______/______/______/______/______/______/_____ /\n*******************************************************************************\n''')\nprint(\"Welcome to Treasure Island.\")\nprint(\"Your mission is to find the treasure.\") \n\n#https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Treasure%20Island%20Conditional.drawio#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1oDe4ehjWZipYRsVfeAx2HyB7LCQ8_Fvi%26export%3Ddownload\n\n#Write your code below this line 👇\n\ndirection = input('You are at a crossroad. Where do you want to go? Type \"left\" or \"right\"')\n\nif direction == \"left\" :\n    lake = input('You,ve come to a lake. There is an island in the middle of the lake. Type \"wait\" to wait for a boat. Type \"swim\" to swim across.')\n    if lake == \"wait\" :\n        door = input('\"You arrive at the island unharmed. There is a house with 3 doors. One red, one yellow and one blue. Which colour do you choose?\"')\n        if door == \"red\":\n            print('''\n                    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣆⢳⡀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⣿⣿⣿⣿⣿⣾⣷⡀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠠⣄⠀⢠⣿⣿⣿⣿⡎⢻⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⢸⣧⢸⣿⣿⣿⣿⡇⠀⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣾⣿⣿⣿⣿⠃⠀⢸⣿⣿⣿⣿⣿⣿⠀⣄⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⢠⣾⣿⣿⣿⣿⣿⠏⠀⠀⣸⣿⣿⣿⣿⣿⡿⢀⣿⡆⠀\n⠀⠀⠀⠀⠀⢀⣴⣿⣿⣿⣿⣿⣿⠃⠀⠀⠀⣿⣿⣿⣿⣿⣿⠇⣼⣿⣿⡄\n⠀⢰⠀⠀⣴⣿⣿⣿⣿⣿⣿⡿⠁⠀⠀⠀⢠⣿⣿⣿⣿⣿⡟⣼⣿⣿⣿⣧\n⠀⣿⡀⢸⣿⣿⣿⣿⣿⣿⡟⠀⠀⠀⠀⠀⣸⡿⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿\n⠀⣿⣷⣼⣿⣿⣿⣿⣿⡟⠀⠀⠀⠀⠀⠀⢹⠃⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿\n⡄⢻⣿⣿⣿⣿⣿⣿⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣿⣿⣿⣿⣿⠇\n⢳⣌⢿⣿⣿⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣿⣿⣿⣿⣿⠏⠀\n⠀⢿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣿⣿⣿⠋⣠⠀\n⠀⠈⢻⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣵⣿⠃⠀\n⠀⠀⠀⠙⢿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⡿⠃⠀⠀\n⠀⠀⠀⠀⠀⠙⢿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣿⡿⠋⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠈⠛⠿⣿⣦⣀⠀⠀⠀⠀⢀⣴⠿⠛⠁⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠓⠂⠀⠈⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n''')\n            print(\"it's a room full of fire. Game Over.\")\n        elif door == \"yellow\":\n            print('''\n                                                                                                          \n                                    ████████████████████████████████████████████████████                  \n                ████████████████████████████████████▓▓▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░██████              \n            ▓▓▓▓▓▓░░░░░░██████░░░░▒▒░░░░████████▓▓████▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░██            \n          ██▒▒▒▒░░░░░░░░░░░░████░░░░░░░░░░██████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░░░██          \n        ▓▓▒▒▒▒░░░░░░░░░░░░░░░░██▓▓░░░░░░░░░░████████████████████████████████████████████░░░░░░░░▓▓        \n        ██▒▒░░░░░░░░░░░░░░░░░░░░██░░░░░░░░░░████████████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██████░░░░░░████      \n      ▓▓▒▒▒▒░░░░░░░░░░░░░░░░░░░░██▓▓▒▒░░░░░░░░██████████▓▓▓▓▓▓████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░░░██▓▓    \n    ██▒▒▒▒░░░░░░▒▒████░░░░░░░░░░░░██▒▒▒▒░░░░░░████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒░░░░░░██    \n    ██▒▒▒▒░░░░████▓▓████░░░░░░░░░░░░██▒▒░░░░░░░░████▓▓██▓▓████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▒▒░░░░░░██    \n    ░░▒▒░░░░██████▓▓▓▓▓▓██░░░░░░░░░░██▒▒▒▒░░░░░░██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▒▒░░░░  ████  \n  ▓▓▒▒▒▒░░░░████▓▓▓▓▓▓▓▓██░░░░░░░░░░░░██▒▒░░░░░░████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒░░░░░░██  \n  ██▒▒░░░░░░██████▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░██▒▒░░░░░░████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░░░░░██  \n  ██▒▒░░░░▓▓████▓▓▓▓▓▓▓▓▓▓██▓▓░░░░░░░░██▒▒░░░░░░██████████████████████████████████████████▓▓██▒▒░░░░░░██  \n  ██▒▒░░░░██████████▓▓▓▓▓▓▓▓██░░░░░░░░██▒▒░░░░░░██████████████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██████▒▒░░░░░░████\n  ██▒▒░░░░██████▓▓▓▓██████████░░░░░░░░██▒▒░░░░░░████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▒▒░░░░░░░░██\n  ██▒▒░░░░████▓▓▓▓▓▓▓▓▓▓▓▓████░░░░░░░░██▒▒▒▒▒▒░░████████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▒▒░░░░░░░░██\n  ██▒▒▒▒░░██████▓▓▓▓▓▓▓▓▓▓████░░░░░░░░██▒▒▒▒▒▒▒▒████▓▓▓▓██████▓▓▓▓▓▓▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▒▒░░░░░░░░██\n  ██▒▒▒▒▒▒██████▓▓▓▓▓▓▓▓▓▓████░░░░░░░░██▒▒▒▒▒▒░░██████████▓▓████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓████████████████████\n  ██████▓▓████████████████████▓▓██▓▓▓▓████████▓▓██████████████████████████████████████░░░░░░░░░░░░░░░░████\n  ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██▒▒▒▒░░░░░░░░░░░░░░░░░░██▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░████▒▒░░░░░░░░░░░░░░██\n  ██▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██▒▒▒▒░░░░░░░░░░░░░░░░░░██▒▒▒▒░░░░▒▒░░░░░░░░░░░░██▒▒▒▒░░░░░░░░░░░░██\n  ██▒▒░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒░░░░░░██▒▒▒▒▒▒░░▒▒░░░░░░░░░░░░██▒▒▒▒░░░░░░██████░░░░░░██▒▒░░░░░░░░░░░░████\n  ██▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░██░░░░▒▒▒▒░░░░░░░░░░░░░░██▒▒▒▒░░░░██▓▓▓▓▓▓██░░░░██▒▒░░░░░░░░░░░░██  \n  ██████████████████████████████████████████████████████████████▒▒▒▒░░░░██▓▓▓▓████░░░░██████████████████  \n  ██▒▒▒▒▒▒████▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▒▒░░▒▒▒▒░░██▒▒▒▒▒▒░░██████████▓▓██▒▒▒▒░░░░░░██▓▓██░░░░░░██████████░░░░░░██  \n  ██▒▒▒▒▒▒████▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░░░░░██▒▒▒▒░░░░████████▓▓▓▓██▒▒▒▒░░░░░░██▓▓██░░░░░░██████████░░░░░░██  \n  ██▒▒▒▒░░██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░░░░░██▒▒░░░░░░████████▓▓▓▓██▒▒▒▒░░░░░░██▓▓██░░░░░░██████▓▓██░░░░░░██  \n  ██▒▒▒▒░░██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░░░░░██▒▒░░░░░░██████▓▓▓▓▓▓██▒▒▒▒░░░░░░██████░░░░░░████▓▓▓▓██░░░░░░██  \n  ██▒▒▒▒░░████▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░░░░░██▒▒░░░░░░██████████▓▓██▒▒▒▒░░░░░░░░░░░░░░░░░░████▓▓▓▓██░░░░░░██  \n  ██▒▒░░░░████████████████████░░░░░░░░░░██▒▒░░░░░░████████████████▒▒▒▒░░░░░░░░░░░░░░████████████░░░░░░██  \n  ██▒▒░░░░██████▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░░░░░██▒▒░░░░░░██████████████████▒▒▒▒▒▒░░░░░░░░████▓▓▓▓▓▓▓▓██░░░░░░██  \n  ██▒▒░░░░██████▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░░░░░██▒▒░░░░░░████▓▓▓▓▓▓▓▓████████░░▒▒░░░░██▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░██  \n  ██▒▒░░░░██████▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░░░░░██▒▒░░░░░░████████████▓▓▓▓████▓▓██████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░██  \n  ██▒▒░░░░████▓▓██▓▓▓▓▓▓▓▓▓▓██░░░░░░░░░░██▒▒░░░░░░████▓▓▓▓▓▓▓▓▓▓▓▓████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░██  \n  ██▒▒░░░░████████▓▓▓▓▓▓▓▓▓▓██░░░░░░░░░░██▒▒░░░░░░██████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████████████████░░░░░░██  \n  ██▒▒░░░░████████████████████░░░░░░░░░░██▒▒░░░░░░████████████████████████████████▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░██  \n  ██▒▒░░░░██████████▓▓▓▓▓▓▓▓██░░░░░░░░░░██▒▒░░░░░░██████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░██  \n  ██▒▒░░░░██████▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░░░░░██▒▒░░░░░░████████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░██  \n  ██▒▒░░░░████████▓▓▓▓▓▓▓▓▓▓██░░░░░░░░░░██▒▒░░░░░░████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██░░░░░░██  \n  ██▒▒░░░░████████████████████░░░░░░░░░░██▒▒░░░░░░██████████████████████████████████████████████▒▒░░░░██  \n  ██▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒░░░░██  \n  ██▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░██▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒░░░░██  \n  ██▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒██▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░██  \n  ██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████  \n''')\n            print(\"You found the treasure! You Win!\")\n        elif door == \"blue\":\n            print('''\n (    )\n                  ((((()))\n                  |o\\ /o)|\n                  ( (  _')\n                   (._.  /\\__\n                  ,\\___,/ '  ')\n    '.,_,,       (  .- .   .    )\n     \\   \\\\     ( '        )(    )\n      \\   \\\\    \\.  _.__ ____( .  |\n       \\  /\\\\   .(   .'  /\\  '.  )\n        \\(  \\\\.-' ( /    \\/    \\)\n         '  ()) _'.-|/\\/\\/\\/\\/\\|\n             '\\\\ .( |\\/\\/\\/\\/\\/|\n               '((  \\    /\\    /\n               ((((  '.__\\/__.')\n                ((,) /   ((()   )\n                 \"..-,  (()(\"   /\n            pils  _//.   ((() .\"\n          _____ //,/\" ___ ((( ', ___\n                           ((  )\n                            / /\n                          _/,/'\n                        /,/,\"\n                        ''')\n            print(\"You enter a room of beasts. Game Over.\")\n        else:\n            print(\"You chose a door that doesn't exist. Game Over.\")\n    else:\n        print('''⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣴⣿⣿⣿⣶⣶⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣿⠟⠋⠉⠉⠙⠻⢿⣿⣷⣶⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣿⠏⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣿⣿⣶⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣏⠻⣿⣿⣿⣷⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣦⣤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⠿⣿⣷⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣟⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⡀⠀⠀⠈⠙⢷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⢀⣄⣀⣠⣤⣶⣶⣾⣿⣿⣿⢿⣿⣷⣦⣄⠀⠀⠙⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡿⠀⠀⠀⠀⠀⠀⢀⣠⣶⣿⣿⣿⠿⠛⠛⣏⠉⠉⢻⡄⠀⢹⠉⠛⣿⣧⡀⠀⠈⢿⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⠁⠀⠀⠀⢀⣤⣾⣿⣿⠿⠋⠉⣿⡀⠀⠀⢸⣦⠀⢸⣷⠀⢸⣧⠀⣿⠙⣿⡄⠀⠈⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⣿⠃⠀⠀⢀⣴⣿⣿⡿⠋⠹⣦⡀⠀⢿⣿⣆⠀⣿⣿⣇⣿⣿⣦⣿⣿⣄⣿⡇⣿⢻⡀⠀⠘⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⡏⠀⠀⢠⣿⣿⠟⠁⢢⡀⠀⣿⣿⣦⣸⣿⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣿⢀⣧⠀⠀⢹⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⡇⠀⠀⣾⣿⠛⣆⠀⠘⣿⣷⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠈⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⡇⠀⠀⣿⡇⠀⠹⣿⣶⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆⠀⠀⠈⢿⣿⣿⣿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣧⠀⠀⢿⡗⣦⣄⣹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠙⢿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡆⠀⢸⣇⡘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡏⠻⢿⣿⡷⠈⢿⣿⣿⣿⣿⣿⣷⠀⠀⠀⠀⠀⠙⢿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣧⠀⠀⢿⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠁⢻⣿⣿⡇⠀⠀⢻⠇⠀⠀⢿⠙⡟⢻⣉⡿⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⡀⠀⠈⢷⣽⣿⣿⣿⣿⣿⣿⡏⠻⣿⣿⠀⠀⠙⢿⣇⣀⣤⣬⣤⣤⣤⡤⠶⠖⠋⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⡇⠀⠀⠀⠻⣿⣿⣿⣿⣿⣿⣧⠀⠈⠙⠂⣠⣴⠿⠛⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣇⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⡇⠀⠀⠀⠀⠘⣿⣿⣿⣿⡌⠛⠆⣠⣴⠟⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⡆⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⡇⠀⠀⠀⠀⠀⠹⣿⡻⢄⣙⡴⠟⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⡄⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⣿⣧⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⠶⠚⠋⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⡆⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣿⣿⣿⡄⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣿⣿⣧⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣄⠸⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⡆⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⣀⣴⣿⣿⣷⣮⣛⠿⣷⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣴⣿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⣷⡀⠀\n⠀⠀⠀⢀⣀⣠⣶⣾⣿⡿⠿⠛⠿⢿⣿⣿⣷⣾⣥⣄⣀⣀⣀⣀⣀⣀⠀⢀⣠⣶⣄⡀⢤⣀⣀⣀⣀⣤⣴⣶⣿⣿⣿⣿⠿⢿⣿⣿⣿⣶⣤⣀⣀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣇⠀\n⠈⠉⠉⠛⠛⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠉⠙⠛⠛⠛⠛⠛⠛⠛⣉⣤⣾⣿⣿⣿⣿⣿⣦⣀⠉⠛⠛⠛⠛⠛⠛⠛⠉⠀⠀⠀⠀⠉⠛⠻⠿⠿⢿⣿⣿⣿⣶⣶⣶⣶⠶⠶⠶⠚⠋\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⣤⣾⣿⣿⣿⠿⠛⠉⠉⠛⠻⢿⣿⣿⣦⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠤⠤⠴⠶⠿⠿⠿⠛⠛⠋⠉⠀⡀⠀⠀⠀⠀⠀⠀⠈⠉⠛⠛⠿⠿⠶⢶⣤⣤⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n\n            ''')\n        print(\"You get attacked by an angry trout. Game Over.\")\nelse:\n    print('''\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣠⣤⣤⣤⣤⣤⣤⣤⣤⣄⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⢀⣤⣴⣾⣿⣿⡿⠿⠿⠿⠟⠛⠛⠻⠿⠿⠿⢿⣿⣿⣷⣦⣤⡀⠀⠀⠀\n⠀⢀⣼⣿⡿⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠛⢿⣿⣧⡀⠀\n⠀⢸⡟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⡇⠀\n⠀⠈⢻⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⡟⠁⠀\n⠀⠀⠀⠈⠛⠳⢦⣤⣄⣀⣀⡀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣠⣤⡴⠞⠛⠁⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠙⠛⠛⠛⠛⠛⠛⠛⠛⠋⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n''')\n    print(\"You fell into a hole. Game Over.\")\n\n\n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
+  },
+  {
+    "id": "treasure_map",
+    "filename": "treasure_map.py",
+    "relativePath": "treasure_map.py",
+    "title": "Treasure Map",
+    "description": "An interactive 3x3 grid map where you can specify coordinates to bury your treasure!",
+    "concepts": [
+      "lists"
+    ],
+    "order": 14,
+    "source": "\"\"\"Treasure Map\nOrder: 14\n\nAn interactive 3x3 grid map where you can specify coordinates to bury your treasure!\n\"\"\"\nrow1 = [\"☐\",\"☐\",\"☐\"]\nrow2 = [\"☐\",\"☐\",\"☐\"]\nrow3 = [\"☐\",\"☐\",\"☐\"]\n\nmap = [row1,row2,row3]\nprint(f\"{row1}\\n{row2}\\n{row3}\")\n\nposition = input(\"Where do you want to put treasure\")\n\nx_pos = int(position[0])\ny_pos = int(position[1])\nmap[y_pos-1][x_pos-1] = \"X\"\n\n\nprint(f\"{row1}\\n{row2}\\n{row3}\")\n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
+  },
+  {
+    "id": "who_will_pay_the_bill",
+    "filename": "who_will_pay_the_bill.py",
+    "relativePath": "who_will_pay_the_bill.py",
+    "title": "Bank Roulette",
+    "description": "Enter the names of everyone at the table, and this program will randomly select who has to pay the bill!",
+    "concepts": [],
+    "order": 15,
+    "source": "\"\"\"Bank Roulette\nOrder: 15\n\nEnter the names of everyone at the table, and this program will randomly select who has to pay the bill!\n\"\"\"\nnames_string = input(\"Give me everybody's name, seperated by a coma.  \")\nnames = names_string.split(\", \")\nimport random\n\nlen_names = len(names)\nrandom_names = random.randint(0,len_names - 1)\nprint(names[random_names])\n\n\n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
+  },
+  {
+    "id": "the_hangman_game",
+    "filename": "the_hangman_game.py",
+    "relativePath": "the_hangman_game.py",
+    "title": "The Hangman Game",
+    "description": "Guess the hidden animal name one letter at a time before the hangman is fully drawn! You get 6 lives — use them wisely.",
+    "concepts": [
+      "conditionals",
+      "lists",
+      "loops"
+    ],
+    "order": 16,
+    "source": "\"\"\"The Hangman Game\nOrder: 16\n\nGuess the hidden animal name one letter at a time before the hangman is fully drawn! You get 6 lives — use them wisely.\n\"\"\"\n#step4 for the hangman game\n\nprint('''\n _                                             \n| |                                            \n| |__   __ _ _ __   __ _ _ __ ___   __ _ _ __  \n| '_ \\ / _` | '_ \\ / _` | '_ ` _ \\ / _` | '_ \\ \n| | | | (_| | | | | (_| | | | | | | (_| | | | |\n|_| |_|\\__,_|_| |_|\\__, |_| |_| |_|\\__,_|_| |_|\n                    __/ |                      \n                   |___/                       ''')\n\n\nHANGMANPICS = ['''\n  +---+\n  |   |\n      |\n      |\n      |\n      |\n=========''', '''\n  +---+\n  |   |\n  O   |\n      |\n      |\n      |\n=========''', '''\n  +---+\n  |   |\n  O   |\n  |   |\n      |\n      |\n=========''', '''\n  +---+\n  |   |\n  O   |\n /|   |\n      |\n      |\n=========''', '''\n  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n      |\n=========''', '''\n  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n      |\n=========''', '''\n  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n      |\n=========''']\n\n\nimport random\n\nword_list = [\"'ant\", \"baboon\", \"badger\", \"bat\",  \"bear\" \"beaver\", \"camel\", \"cat\", \"clam\", \"cobra\", \"cougar\", \"coyote\", \"crow\", \"deer\", \"dog\", \"donkey\", \"duck\", \"eagle\", \"ferret\", \"fox\", \"frog\", \"goat\", \"goose\", \"hawk\", \"lion\", \"lizard\", \"llama\", \"mole\", \"monkey\", \"moose\", \"mouse\", \"mule\", \"newt\", \"otter\", \"owl\", \"panda\", \"parrot\", \"pigeon\", \"python\", \"rabbit\", \"ram\", \"rat\", \"raven\", \"rhino\", \"salmon\", \"seal\", \"shark\", \"sheep\", \"skunk\", \"sloth\", \"snake\", \"spider\", \"stork\", \"swan\", \"tiger\", \"toad\", \"trout\", \"turkey\", \"turtle\", \"weasel\", \"whale\", \"wolf\", \"wombat\", \"zebra\"] \n \n\nchosen_word = random.choice(word_list)\nchosen_list = list(chosen_word)\n#print(f\"Pssst, the solution is {chosen_word}\")\n\ndisplay = []\nfor letter in chosen_word:\n    display += \"_\"\nprint (display)\n\nlives = 6\nhang_lives = 0\n\nwhile not display == chosen_list and not lives == 0:\n    guess = input(\"Guess a lowercase letter: \")\n    word_len = len(chosen_word)\n\n    flag = 0 # this flag tells us if the guessed word is found in the chosen word or not. flag = 0 means not found, flag =1 means found\n    for position in range(word_len):\n        letter = chosen_word[position]\n        \n        if letter == guess:\n            display[position] = letter\n            flag = 1\n        \n    if flag == 0:\n        lives -= 1\n        hang_lives += 1\n        print(HANGMANPICS[hang_lives])\n            \n    \n    print(display)\n    print(f\"Lives = {lives}\")\nif display == chosen_list:\n    print(\"You win!\")\nelse:\n    print (f\"You loose!, The word was {chosen_word}\" )\n",
+    "compatibility": "runs-unchanged",
+    "unsupportedImports": [],
+    "compatibilityReason": "No unsupported imports detected.",
+    "syntaxError": null,
+    "isDemo": false
   }
 ]

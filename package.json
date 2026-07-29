@@ -10,7 +10,7 @@
     "dev": "run-p dev:vite watch:projects",
     "dev:vite": "vite",
     "prebuild": "npm run validate && node scripts/generate_seo.js",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prerender.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },
