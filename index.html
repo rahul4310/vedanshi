@@ -5,15 +5,40 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vedanshi Jain - Python Coding Portfolio</title>
-    <meta name="description" content="The interactive Python coding portfolio of Vedanshi Jain, an 8th-grade student at Little Angels High School (LAHS), Gwalior, who is passionate about Python programming." />
-    <meta name="keywords" content="Vedanshi Jain, Vedanshi coding portfolio, Vedanshi Jain LAHS, Python projects, beginner python" />
-    
+    <meta name="description" content="The interactive Python coding portfolio of Vedanshi Jain, an 8th-grade student at Little Angels High School (LAHS), Gwalior. Browse, edit, and run 16 Python projects directly in the browser." />
+    <meta name="keywords" content="Vedanshi Jain, Vedanshi coding portfolio, Vedanshi python projects, LAHS Gwalior, python games, beginner python, interactive python" />
+    <link rel="canonical" href="https://rahul4310.github.io/vedanshi/" />
+
     <!-- Open Graph tags for social media -->
     <meta property="og:title" content="Vedanshi Jain - Python Coding Portfolio" />
-    <meta property="og:description" content="The interactive Python coding portfolio of Vedanshi Jain, an 8th-grade student at Little Angels High School (LAHS), Gwalior, who is passionate about Python programming." />
+    <meta property="og:description" content="The interactive Python coding portfolio of Vedanshi Jain, an 8th-grade student at Little Angels High School (LAHS), Gwalior. Browse, edit, and run 16 Python projects directly in the browser." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rahul4310.github.io/vedanshi/" />
+    <meta property="og:site_name" content="Vedanshi's Python Portfolio" />
 
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Vedanshi Jain - Python Coding Portfolio" />
+    <meta name="twitter:description" content="Browse, edit, and run 16 Python projects directly in the browser. Built by Vedanshi Jain." />
+
+    <!-- JSON-LD Structured Data for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Vedanshi Jain - Python Coding Portfolio",
+      "url": "https://rahul4310.github.io/vedanshi/",
+      "description": "The interactive Python coding portfolio of Vedanshi Jain, an 8th-grade student at Little Angels High School (LAHS), Gwalior, who is passionate about Python programming.",
+      "author": {
+        "@type": "Person",
+        "name": "Vedanshi Jain",
+        "affiliation": {
+          "@type": "EducationalOrganization",
+          "name": "Little Angels High School (LAHS), Gwalior"
+        }
+      }
+    }
+    </script>
 
     <!-- Google Fonts: Outfit + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +70,40 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      SEO: The content below is visible to search engine crawlers.
+      React will replace the entire #root div once the app loads,
+      so human visitors will never see this static content.
+    -->
+    <div id="root">
+      <header>
+        <h1>Vedanshi Jain — Python Coding Portfolio</h1>
+        <p>Welcome to the interactive Python coding portfolio of <strong>Vedanshi Jain</strong>, an 8th-grade student at <strong>Little Angels High School (LAHS), Gwalior</strong>. Vedanshi is passionate about Python programming and has built a collection of fun, interactive projects that you can browse, edit, and run directly in your browser.</p>
+      </header>
+      <main>
+        <h2>Python Projects</h2>
+        <ul>
+          <li><strong>Advanced BMI Calculator</strong> — Calculates your Body Mass Index and tells you your weight category.</li>
+          <li><strong>Caesar Cipher</strong> — Encrypt and decrypt messages using the ancient Caesar Cipher technique.</li>
+          <li><strong>Even or Odd Checker</strong> — Determines if a given number is even or odd.</li>
+          <li><strong>Leap Year Finder</strong> — Checks if a year is a leap year based on Gregorian calendar rules.</li>
+          <li><strong>Fizz Buzz Game</strong> — The classic programming challenge with Fizz, Buzz, and FizzBuzz.</li>
+          <li><strong>Love Calculator</strong> — A fun compatibility score calculator based on your names.</li>
+          <li><strong>Pizza Order System</strong> — An automated pizza ordering system that calculates your bill.</li>
+          <li><strong>Prime Number Checker</strong> — Efficiently checks whether any given number is prime.</li>
+          <li><strong>PyPassword Generator</strong> — Generate strong, random passwords with letters, numbers, and symbols.</li>
+          <li><strong>Rock, Paper, Scissors</strong> — Play the classic game against the computer with ASCII art.</li>
+          <li><strong>Rollercoaster Ticket System</strong> — A theme park ticket calculator based on height and age.</li>
+          <li><strong>Secret Auction Program</strong> — Run a blind auction where the highest bidder wins.</li>
+          <li><strong>Treasure Island Text Adventure</strong> — A text-based adventure game full of choices and ASCII art.</li>
+          <li><strong>Treasure Map</strong> — An interactive 3x3 grid map to bury your treasure.</li>
+          <li><strong>Bank Roulette</strong> — Randomly selects who has to pay the bill.</li>
+          <li><strong>The Hangman Game</strong> — Guess the hidden animal name before the hangman is drawn.</li>
+        </ul>
+        <p>All projects run entirely in your browser using <strong>Pyodide</strong>, a Python interpreter compiled to WebAssembly. No installation required — just click a project and hit Run!</p>
+      </main>
+    </div>
     <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>
+
