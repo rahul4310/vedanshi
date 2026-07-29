@@ -104,6 +104,44 @@ async function prerender() {
     const projectTitle = `${project.title} — Vedanshi's Python Portfolio`;
     const projectDesc = `${project.description || `Interactive ${project.title} in Python.`} Built by Vedanshi Jain (LAHS Gwalior). Edit and run directly in your browser.`;
 
+    const projectRootHtml = `
+      <div class="app-container">
+        <nav class="navbar">
+          <div class="navbar-container">
+            <a href="/vedanshi/" class="navbar-brand">
+              <span class="brand-icon">🐍</span>
+              <span class="brand-text">Vedanshi</span>
+            </a>
+          </div>
+        </nav>
+        <div class="project-details-container">
+          <header class="project-header">
+            <a href="/vedanshi/" class="btn-back">← Back to Gallery</a>
+            <div class="title-section">
+              <h1>${escapeHtml(project.title)}</h1>
+              <p class="subtitle">${escapeHtml(project.description)}</p>
+            </div>
+          </header>
+          <div class="project-workspace">
+            <section class="editor-section">
+              <div class="section-header">
+                <h3>📝 Source Code</h3>
+              </div>
+              <pre style="padding: 1rem; background: #1e1e1e; color: #d4d4d4; overflow-x: auto; border-radius: 0 0 16px 16px;"><code>${escapeHtml(project.source)}</code></pre>
+            </section>
+            <section class="execution-section">
+              <div class="section-header">
+                <h3>🚀 Output</h3>
+              </div>
+              <div class="terminal-wrapper" style="padding: 1rem; background: #1e1e1e; color: #4af626;">
+                <p>Click Run to execute Python code in your browser.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    `;
+
     const projectLoaderHtml = `
       <div id="root">
         <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; font-family: 'Outfit', 'Inter', system-ui, sans-serif; color: #4A5568; background: #F7FAFC; text-align: center; padding: 1rem;">
