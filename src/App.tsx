@@ -66,7 +66,9 @@ function App() {
       <Suspense fallback={<div className="loading-fallback">Loading page...</div>}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="" element={<Home />} />
           <Route path="/project/:id" element={<ProjectDetails coiAvailable={coi} />} />
+          <Route path="*" element={<Home />} />
         </Routes>
       </Suspense>
     </div>
