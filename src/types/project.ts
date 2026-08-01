@@ -50,9 +50,19 @@ export interface TutorialStep {
   quiz?: QuizQuestion;
 }
 
+/** Algorithm strategy overview for a project */
+export interface AlgorithmOverview {
+  title: string;
+  strategy: string;
+  stepsSummary: string[];
+  keyConcept: string;
+  timeComplexity?: string;
+}
+
 /** Tutorial metadata for a project */
 export interface ProjectTutorial {
   overview: string;
+  algorithm?: AlgorithmOverview;
   steps: TutorialStep[];
 }
 

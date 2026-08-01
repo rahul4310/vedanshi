@@ -72,6 +72,33 @@ export function TutorialPanel({
         </div>
       </div>
 
+      {/* Algorithm Strategy Card */}
+      {tutorial.algorithm && (
+        <div className="algorithm-card">
+          <div className="algorithm-header">
+            <span className="algorithm-icon">🧠</span>
+            <div className="algorithm-title-group">
+              <h4 className="algorithm-title">{tutorial.algorithm.title}</h4>
+              <span className="algorithm-concept-tag">
+                Concept: {tutorial.algorithm.keyConcept}
+                {tutorial.algorithm.timeComplexity ? ` • Complexity: ${tutorial.algorithm.timeComplexity}` : ''}
+              </span>
+            </div>
+          </div>
+          <p className="algorithm-strategy">{tutorial.algorithm.strategy}</p>
+          {tutorial.algorithm.stepsSummary && tutorial.algorithm.stepsSummary.length > 0 && (
+            <div className="algorithm-steps-list">
+              <strong>Algorithm Flowchart:</strong>
+              <ul>
+                {tutorial.algorithm.stepsSummary.map((st, i) => (
+                  <li key={i}>{st}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Step Pills Navigation */}
       <div className="step-pills">
         {tutorial.steps.map((step, idx) => (
