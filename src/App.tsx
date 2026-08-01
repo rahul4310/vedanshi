@@ -1,12 +1,10 @@
 import { Routes, Route } from 'react-router-dom';
-import React, { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Home } from './pages/Home';
+import { ProjectDetails } from './pages/ProjectDetails';
 import { Navbar } from './components/Navbar';
 import { isCrossOriginIsolated } from './hooks/usePyodide';
 import './App.css';
-
-// Lazy load ProjectDetails
-const ProjectDetails = React.lazy(() => import('./pages/ProjectDetails').then(m => ({ default: m.ProjectDetails })));
 
 function ValidationBanner() {
   const [status, setStatus] = useState<unknown>(null);
