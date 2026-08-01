@@ -2,12 +2,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react()],
 
-  // GitHub Pages base path — update to match your repository name
-  // For local development or root deployment, use '/'
-  base: '/vedanshi/',
+  // Use '/' during local dev server and '/vedanshi/' for GitHub Pages production build
+  base: command === 'serve' ? '/' : '/vedanshi/',
 
   // Dev server: set COOP/COEP headers for cross-origin isolation
   // This enables SharedArrayBuffer which is needed for synchronous input()
@@ -30,4 +29,4 @@ export default defineConfig({
   worker: {
     format: 'iife',
   },
-})
+}))
