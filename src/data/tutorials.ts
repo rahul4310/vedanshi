@@ -255,7 +255,7 @@ export function getProjectTutorial(project: PythonProject): ProjectTutorial {
   const hasInput = project.source.includes('input(');
   const hasRandom = project.source.includes('random');
 
-  let defaultAlgorithm: AlgorithmOverview = {
+  const defaultAlgorithm: AlgorithmOverview = {
     title: `🧠 Algorithm Strategy: ${project.title}`,
     strategy: `This program processes input parameters, executes conditional logic, and displays computed outputs.`,
     stepsSummary: [
