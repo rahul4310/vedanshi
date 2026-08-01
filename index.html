@@ -55,19 +55,17 @@
     <script>
       (function() {
         var isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-        var script = document.createElement('script');
-        script.src = (isLocal ? '/' : '/vedanshi/') + 'coi-serviceworker.js';
-        document.head.appendChild(script);
+        if (!isLocal) {
+          var script = document.createElement('script');
+          script.src = '/vedanshi/coi-serviceworker.js';
+          document.head.appendChild(script);
+        }
       })();
     </script>
   </head>
   <body>
-    <!--
-      SEO: The content below is visible to search engine crawlers.
-      React will replace the entire #root div once the app loads,
-      so human visitors will never see this static content.
-    -->
-    <div id="root">
+    <div id="root"></div>
+    <noscript>
       <header>
         <h1>Vedanshi Jain — Python Coding Portfolio</h1>
         <p>Welcome to the interactive Python coding portfolio of <strong>Vedanshi Jain</strong>, an 8th-grade student at <strong>Little Angels High School (LAHS), Gwalior</strong>. Vedanshi is passionate about Python programming and has built a collection of fun, interactive projects that you can browse, edit, and run directly in your browser.</p>
@@ -94,7 +92,7 @@
         </ul>
         <p>All projects run entirely in your browser using <strong>Pyodide</strong>, a Python interpreter compiled to WebAssembly. No installation required — just click a project and hit Run!</p>
       </main>
-    </div>
+    </noscript>
     <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>
