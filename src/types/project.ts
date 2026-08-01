@@ -30,6 +30,32 @@ export interface PythonProject {
   isDemo?: boolean;
 }
 
+/** Checkpoint quiz question for tutorial steps */
+export interface QuizQuestion {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+/** Represents a step in a line-by-line tutorial */
+export interface TutorialStep {
+  stepNumber: number;
+  lineNumber: number;
+  endLineNumber?: number;
+  title: string;
+  explanation: string;
+  vedanshiTip?: string;
+  variables?: Record<string, string>;
+  quiz?: QuizQuestion;
+}
+
+/** Tutorial metadata for a project */
+export interface ProjectTutorial {
+  overview: string;
+  steps: TutorialStep[];
+}
+
 /** Worker execution state */
 export type WorkerState =
   | 'uninitialized'

@@ -1,75 +1,156 @@
-# React + TypeScript + Vite
+# 🐍 Vedanshi's Interactive Python Portfolio & Code Tour
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, interactive web portfolio built for **Vedanshi (Class 8)** to showcase her Python projects. Visitors can view source code, run Python code directly in the browser via **Pyodide**, and take **Interactive Guided Code Tours** with step-by-step line explanations, dynamic variable watchers, and checkpoint quizzes!
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🌟 Key Features
 
-## React Compiler
+* **🚀 Browser-Based Python Execution:** Run Python programs directly in the web browser using Pyodide (no installation required for visitors!).
+* **🎓 Interactive Line-by-Line Code Tours:**
+  * **Step-by-step navigation** (`← Prev`, `Next Step →`) with active glowing line highlights in the editor.
+  * **👧‍💻 Vedanshi's Tips:** Personal coding insights and advice attached to key steps.
+  * **📦 Dynamic Variable Watcher:** Live virtual memory box displaying variable states as code executes.
+  * **❓ Checkpoint Pop-Quizzes:** Interactive 1-question quizzes to test understanding with instant feedback.
+  * **🎯 Click-to-Inspect:** Click any line of code directly in the editor to view its explanation.
+* **⚡ Automatic Project Discovery & Validation:**
+  * Drop any new Python `.py` file into `python-projects/` and the site automatically generates project pages, SEO tags, and dynamic tutorials!
+* **🎨 Modern & Responsive UI:** Glassmorphic dark cards, mobile tab navigation, custom terminal, and child-friendly design.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+* **Frontend:** React 19 + TypeScript + Vite 8
+* **Routing & Syntax:** `react-router-dom` + `react-syntax-highlighter`
+* **Python Runtime:** Pyodide (WebAssembly) with Web Workers & SharedArrayBuffer support
+* **Validation & SEO:** Python validation script (`scripts/validate_projects.py`) & SSG pre-rendering (`scripts/prerender.js`)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🚀 Quick Start (Local Development)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18 or higher)
+- [Python 3.x](https://www.python.org/)
 
+### 1. Install Dependencies
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+### 2. Start Local Development Server
+```bash
+npm run dev
 ```
+This concurrently runs the Vite dev server and watches the `python-projects/` directory for code changes.
+
+### 3. Open in Browser
+Visit **[http://localhost:5173/vedanshi/](http://localhost:5173/vedanshi/)** in your web browser.
+
+---
+
+## ➕ How to Add New Python Projects
+
+Adding new programs to Vedanshi's portfolio is super simple!
+
+### Step 1: Add your `.py` file
+Place your Python script inside the `python-projects/` directory.
+
+Example: `python-projects/guess_the_number.py`
+
+```python
+"""Guess the Number Game
+Order: 4
+
+A fun game where the computer picks a secret number and you try to guess it!
+"""
+import random
+
+secret = random.randint(1, 100)
+guess = int(input("Enter your guess (1-100): "))
+
+if guess == secret:
+    print("You guessed it!")
+else:
+    print(f"Wrong! The secret was {secret}")
+```
+
+### Step 2: Automatic Processing 🤖
+When you save the file:
+1. The project validator automatically reads the top docstring (`Title`, `Order`, `Description`).
+2. The project is added to the home page gallery.
+3. **The Smart Tutorial Engine automatically generates line-by-line step tours** for your code (`input`, `random`, `if/else`, loops, print)!
+
+---
+
+## 🎨 (Optional) Customizing Tutorial Steps & Quizzes
+
+If you want to add **custom step titles**, **personal tips**, or **checkpoint quizzes** to a project:
+
+Open `src/data/tutorials.ts` and add your project to `HANDCRAFTED_TUTORIALS`:
+
+```typescript
+export const HANDCRAFTED_TUTORIALS: Record<string, ProjectTutorial> = {
+  'guess_the_number.py': {
+    overview: 'Learn how to generate random secret numbers and compare user guesses!',
+    steps: [
+      {
+        stepNumber: 1,
+        lineNumber: 7,
+        title: '🎲 Picking a Secret Number',
+        explanation: 'random.randint(1, 100) selects a secret number between 1 and 100.',
+        vedanshiTip: "💡 Vedanshi's Tip: Use random numbers to make your games exciting every time!",
+        variables: { secret: '42' },
+        quiz: {
+          question: 'What numbers can random.randint(1, 100) pick?',
+          options: ['Only 1 or 100', 'Any whole number from 1 to 100 inclusive', 'Decimal numbers like 42.5'],
+          correctIndex: 1,
+          explanation: 'randint includes both endpoints 1 and 100.'
+        }
+      }
+    ]
+  }
+};
+```
+
+---
+
+## 📜 Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Runs dev server & watches Python project files |
+| `npm run build` | Validates projects, generates SEO files, compiles TypeScript, and builds production bundle |
+| `npm run preview` | Previews the built production site locally |
+| `npm run validate` | Runs `scripts/validate_projects.py` to check all Python files |
+
+---
+
+## 📁 Project Structure
+
+```text
+vedanshi-website/
+├── python-projects/          # Source Python (.py) files
+├── scripts/                  # Validator, SEO generator & SSG prerender scripts
+├── src/
+│   ├── components/
+│   │   ├── CodeViewer.tsx    # Code editor with glowing active line highlight
+│   │   ├── TutorialPanel.tsx # Step-by-step tour, tips, variable watcher & quizzes
+│   │   ├── Terminal.tsx      # Interactive Pyodide output terminal
+│   │   └── RunControls.tsx   # Run, Stop & Clear controls
+│   ├── data/
+│   │   └── tutorials.ts      # Handcrafted tutorials & automatic fallback engine
+│   ├── pages/
+│   │   ├── Home.tsx          # Gallery page
+│   │   └── ProjectDetails.tsx# Code execution & tutorial workspace
+│   ├── types/
+│   │   └── project.ts        # TypeScript definitions for projects & tutorials
+│   └── App.tsx               # Main app router
+├── package.json
+└── README.md
+```
+
+---
+
+Made with ❤️ for **Vedanshi** • Class 8 🐍

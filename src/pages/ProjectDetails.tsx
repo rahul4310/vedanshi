@@ -1,10 +1,12 @@
 import { useParams, Link } from 'react-router-dom';
-import { useCallback, useState, useEffect } from 'react';
+import { useCallback, useState, useEffect, useMemo } from 'react';
 import { usePyodide } from '../hooks/usePyodide';
 import { Terminal } from '../components/Terminal';
 import { InputPrompt } from '../components/InputPrompt';
 import { RunControls } from '../components/RunControls';
 import { CodeViewer } from '../components/CodeViewer';
+import { TutorialPanel } from '../components/TutorialPanel';
+import { getProjectTutorial } from '../data/tutorials';
 import projectsData from '../generated/projects.json';
 import type { PythonProject } from '../types/project';
 import './ProjectDetails.css';
@@ -34,8 +36,16 @@ export function ProjectDetails({ coiAvailable }: ProjectDetailsProps) {
   
   const [sourceCode, setSourceCode] = useState(project?.source || "");
   const [isEditing, setIsEditing] = useState(false);
-  const [mobileTab, setMobileTab] = useState<'code' | 'output'>('code');
+  const [showTutorial, setShowTutorial] = useState(true);
+  const [activeStepIndex, setActiveStepIndex] = useState(0);
+  const [mobileTab, setMobileTab] = useState<'code' | 'tutorial' | 'output'>('tutorial');
   const isDirty = sourceCode !== (project?.source || "");
+
+  const tutorial = useMemo(() => {
+    return project ? getProjectTutorial(project) : { overview: '', steps: [] };
+  }, [project]);
+
+  const activeStep = tutorial.steps[activeStepIndex];
 
   const {
     workerState,
@@ -79,6 +89,19 @@ export function ProjectDetails({ coiAvailable }: ProjectDetailsProps) {
     }
   };
 
+  const handleLineClick = (lineNumber: number) => {
+    if (!showTutorial) return;
+    const matchingStepIdx = tutorial.steps.findIndex((s) => {
+      if (s.endLineNumber) {
+        return lineNumber >= s.lineNumber && lineNumber <= s.endLineNumber;
+      }
+      return s.lineNumber === lineNumber;
+    });
+    if (matchingStepIdx !== -1) {
+      setActiveStepIndex(matchingStepIdx);
+    }
+  };
+
   if (!project) {
     return (
       <div className="project-not-found">
@@ -112,6 +135,12 @@ export function ProjectDetails({ coiAvailable }: ProjectDetailsProps) {
 
       <div className="mobile-tabs">
         <button 
+          className={`tab-btn ${mobileTab === 'tutorial' ? 'active' : ''}`}
+          onClick={() => setMobileTab('tutorial')}
+        >
+          🎓 Tour
+        </button>
+        <button 
           className={`tab-btn ${mobileTab === 'code' ? 'active' : ''}`}
           onClick={() => setMobileTab('code')}
         >
@@ -130,6 +159,12 @@ export function ProjectDetails({ coiAvailable }: ProjectDetailsProps) {
           <div className="section-header">
             <h3>📝 Code ({project.filename})</h3>
             <div className="editor-controls">
+              <button
+                className={`btn-tutorial-toggle ${showTutorial ? 'active' : ''}`}
+                onClick={() => setShowTutorial(!showTutorial)}
+              >
+                {showTutorial ? '🎓 Tour Mode: ON' : '🎓 Tour Mode: OFF'}
+              </button>
               {isEditing && isDirty && (
                 <button className="btn-restore" onClick={handleRestore} disabled={isWorkerBusy}>
                   Restore Original
@@ -155,8 +190,23 @@ export function ProjectDetails({ coiAvailable }: ProjectDetailsProps) {
             code={sourceCode} 
             isEditing={isEditing} 
             onChange={setSourceCode} 
+            activeLineNumber={showTutorial ? activeStep?.lineNumber : null}
+            activeEndLineNumber={showTutorial ? activeStep?.endLineNumber : null}
+            onLineClick={handleLineClick}
           />
         </section>
+
+        {showTutorial && tutorial.steps.length > 0 && (
+          <section className="tutorial-section">
+            <TutorialPanel
+              tutorial={tutorial}
+              activeStepIndex={activeStepIndex}
+              onSelectStep={setActiveStepIndex}
+              onNext={() => setActiveStepIndex((prev) => Math.min(prev + 1, tutorial.steps.length - 1))}
+              onPrev={() => setActiveStepIndex((prev) => Math.max(prev - 1, 0))}
+            />
+          </section>
+        )}
 
         <section className="execution-section">
           <div className="section-header">
@@ -172,7 +222,6 @@ export function ProjectDetails({ coiAvailable }: ProjectDetailsProps) {
           </div>
           
           <div className="execution-panel">
-            
             <div className="terminal-wrapper">
               <Terminal lines={terminalLines} />
               

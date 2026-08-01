@@ -10,9 +10,19 @@ interface CodeViewerProps {
   code: string;
   isEditing: boolean;
   onChange: (newCode: string) => void;
+  activeLineNumber?: number | null;
+  activeEndLineNumber?: number | null;
+  onLineClick?: (lineNumber: number) => void;
 }
 
-export function CodeViewer({ code, isEditing, onChange }: CodeViewerProps) {
+export function CodeViewer({
+  code,
+  isEditing,
+  onChange,
+  activeLineNumber,
+  activeEndLineNumber,
+  onLineClick
+}: CodeViewerProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(async () => {
@@ -88,6 +98,26 @@ export function CodeViewer({ code, isEditing, onChange }: CodeViewerProps) {
           background: '#1E1E1E'
         }}
         showLineNumbers={true}
+        wrapLines={true}
+        lineProps={(lineNumber: number) => {
+          const isActive = activeLineNumber !== undefined && activeLineNumber !== null && (
+            lineNumber === activeLineNumber ||
+            (activeEndLineNumber ? lineNumber >= activeLineNumber && lineNumber <= activeEndLineNumber : false)
+          );
+
+          return {
+            style: {
+              display: 'block',
+              cursor: onLineClick ? 'pointer' : 'default',
+              backgroundColor: isActive ? 'rgba(56, 189, 248, 0.25)' : 'transparent',
+              borderLeft: isActive ? '4px solid #38bdf8' : '4px solid transparent',
+              paddingLeft: isActive ? '8px' : '12px',
+              transition: 'all 0.2s ease',
+              borderRadius: isActive ? '0 4px 4px 0' : '0'
+            },
+            onClick: () => onLineClick?.(lineNumber)
+          };
+        }}
       >
         {code}
       </SyntaxHighlighter>
